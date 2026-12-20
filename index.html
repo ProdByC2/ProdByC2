@@ -128,19 +128,40 @@ const AJUSTES = {
       "url": "https://music.apple.com/us/artist/prodbyc2/6829193489"
     },
     {
+      "nombre": "DRILL MAFIA",
+      "url": "https://www.drillmafia.com/p/c2"
+    },
+    {
       "nombre": "YouTube",
       "url": "https://www.youtube.com/@prodbyc2"
     },
     {
       "nombre": "Instagram",
       "url": "https://www.instagram.com/prodby.c2/"
-    },
-    {
-      "nombre": "DRILL MAFIA",
-      "url": "https://www.drillmafia.com/p/c2"
     }
   ],
   "lanzamientos": [
+    {
+      "titulo": "S.M.N",
+      "artistas": "GvrGolv (Prod By C2)",
+      "tipo": "Single",
+      "descripcion": "",
+      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024e255fb174feeba96dfe4cb1",
+      "escuchar": [
+        {
+          "nombre": "Spotify",
+          "url": "https://open.spotify.com/intl-es/track/10fHieRQWQCeWDCMxe3Dgn?si=43dc990626ad46fd"
+        },
+        {
+          "nombre": "YouTube",
+          "url": "https://youtu.be/tPBExgLgYX0"
+        },
+        {
+          "nombre": "Apple Music",
+          "url": "https://music.apple.com/es/song/s-m-n/6847609674"
+        }
+      ]
+    },
     {
       "titulo": "GENGAR",
       "artistas": "Zer013 YZ.STUDIO13 (Prod By C2)",
@@ -149,7 +170,12 @@ const AJUSTES = {
       "portada": "",
       "espera": true,
       "fechaLanzamiento": "",
-      "escuchar": []
+      "escuchar": [
+        {
+          "nombre": "PREVIEW",
+          "url": "https://www.instagram.com/p/DhLHrJ8swEx/"
+        }
+      ]
     },
     {
       "titulo": "LNE",
@@ -160,6 +186,23 @@ const AJUSTES = {
       "espera": true,
       "fechaLanzamiento": "",
       "escuchar": []
+    },
+    {
+      "titulo": "La Ultima Cena",
+      "artistas": "Zer013 (Prod By C2)",
+      "tipo": "Single",
+      "descripcion": "",
+      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026fbbb5a26221e83ac2e83a4d",
+      "escuchar": [
+        {
+          "nombre": "Spotify",
+          "url": "https://open.spotify.com/intl-es/track/4a0FH1Pb8z1jppx5Lb7iCl?si=078a598112a94ce1"
+        },
+        {
+          "nombre": "Apple Music",
+          "url": "https://music.apple.com/us/song/la-%C3%BAltima-cena-feat-prodbyc2/6841291164"
+        }
+      ]
     },
     {
       "titulo": "GOLLIRAZ",
@@ -182,44 +225,6 @@ const AJUSTES = {
         }
       ],
       "espera": false
-    },
-    {
-      "titulo": "La Ultima Cena",
-      "artistas": "Zer013 (Prod By C2)",
-      "tipo": "Single",
-      "descripcion": "",
-      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026fbbb5a26221e83ac2e83a4d",
-      "escuchar": [
-        {
-          "nombre": "Spotify",
-          "url": "https://open.spotify.com/intl-es/track/4a0FH1Pb8z1jppx5Lb7iCl?si=078a598112a94ce1"
-        },
-        {
-          "nombre": "Apple Music",
-          "url": "https://music.apple.com/us/song/la-%C3%BAltima-cena-feat-prodbyc2/6841291164"
-        }
-      ]
-    },
-    {
-      "titulo": "S.M.N",
-      "artistas": "GvrGolv (Prod By C2)",
-      "tipo": "Single",
-      "descripcion": "",
-      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024e255fb174feeba96dfe4cb1",
-      "escuchar": [
-        {
-          "nombre": "Spotify",
-          "url": "https://open.spotify.com/intl-es/track/10fHieRQWQCeWDCMxe3Dgn?si=43dc990626ad46fd"
-        },
-        {
-          "nombre": "YouTube",
-          "url": "https://youtu.be/tPBExgLgYX0"
-        },
-        {
-          "nombre": "Apple Music",
-          "url": "https://music.apple.com/es/song/s-m-n/6847609674"
-        }
-      ]
     }
   ]
 };
@@ -229,7 +234,7 @@ const linkSeguro=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u
 const cambia=(id,text)=>el(id).textContent=text;
 const colores={fondo:'--bg',tarjetas:'--card',texto:'--text',secundario:'--muted',acento:'--accent'};
 for(const [nombre,css] of Object.entries(colores)){if(AJUSTES.colores[nombre])document.documentElement.style.setProperty(css,AJUSTES.colores[nombre])}
-document.title=AJUSTES.artista;cambia('brand',AJUSTES.artista);cambia('artist',AJUSTES.artista);cambia('tagline',AJUSTES.frase);cambia('description',AJUSTES.descripcion);cambia('footer',AJUSTES.pie);cambia('count',AJUSTES.lanzamientos.length+' lanzamientos');
+document.title=AJUSTES.artista;cambia('brand','');cambia('artist',AJUSTES.artista);cambia('tagline',AJUSTES.frase);cambia('description',AJUSTES.descripcion);cambia('footer',AJUSTES.pie);cambia('count',AJUSTES.lanzamientos.length+' lanzamientos');
 function boton(datos,clase){let url=linkSeguro(datos.url);if(!url)return null;let a=document.createElement('a');a.href=url;a.textContent=datos.nombre;a.target='_blank';a.rel='noopener noreferrer';if(clase)a.className=clase;return a}
 AJUSTES.enlaces.forEach(item=>{let a=boton(item);if(a)el('socials').append(a)});
 AJUSTES.lanzamientos.forEach(song=>{
