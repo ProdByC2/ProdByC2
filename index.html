@@ -91,9 +91,80 @@
 .release,.release-inner,.buttons{min-width:0}
 img{max-width:100%}
 .waitlist{margin-top:16px;padding:15px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,var(--card))}.waitlist h4{margin:0 0 7px;font-size:1rem}.waitlist p{margin:0 0 12px;color:var(--muted);font-size:.9rem}.countdown{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}.countdown span{min-width:58px;padding:9px 7px;background:var(--bg);border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums}.countdown small{display:block;color:var(--muted);font-size:.65rem;font-weight:500}
+
+/* Páginas individuales de lanzamientos: cristal, desenfoque y acabado plástico */
+.release{cursor:pointer;transition:transform .25s ease,border-color .25s ease}
+.release:hover{transform:translateY(-5px);border-color:var(--accent)}
+.cover-shell{position:relative;overflow:hidden;border-radius:calc(var(--radius) - 9px);isolation:isolate}
+.cover-shell .cover,.cover-shell .art-fallback{border-radius:0;filter:var(--cover-filter,none);transition:filter .25s}
+.cover-shell.plastic:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff55 0%,#ffffff08 18%,transparent 38%,#ffffff22 54%,transparent 70%,#ffffff38 100%);mix-blend-mode:screen;opacity:.72}
+.cover-shell.plastic:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#fff5 48%,transparent 63%);transform:translateX(-70%);animation:plasticGlint 5s ease-in-out infinite}
+@keyframes plasticGlint{0%,55%{transform:translateX(-85%)}85%,100%{transform:translateX(85%)}}
+.release-detail{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:var(--bg);color:var(--text);padding:clamp(20px,5vw,70px)}
+.release-detail:after{content:"";position:absolute;z-index:0;inset:18px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);pointer-events:none}
+.release-detail:before{content:"";position:absolute;z-index:0;width:min(62vw,760px);height:min(62vw,760px);right:-18vw;top:-25vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 25%,transparent),transparent 68%);filter:blur(12px);pointer-events:none}
+.detail-content:before{content:"C2  /  RELEASE ARCHIVE";display:block;color:var(--muted);font-size:10px;letter-spacing:.34em;margin:0 0 24px;opacity:.72}
+.detail-brand{font-family:'Babylonica',cursive;font-size:clamp(66px,8vw,92px);font-weight:400;line-height:.9;color:#fff;text-decoration:none;text-shadow:0 3px 0 #000,0 0 24px color-mix(in srgb,var(--accent) 65%,transparent);padding:0 18px;min-width:110px;text-align:center;display:inline-block;transition:transform .25s ease,color .25s ease}
+.detail-brand:hover{color:var(--accent);transform:scale(1.06)}
+.detail-nav a:first-child{display:inline-flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--accent) 45%,#ffffff22);background:#08080866;backdrop-filter:blur(14px);padding:12px 18px;font-size:10px;letter-spacing:.18em;font-weight:800;transition:background .2s,border-color .2s,transform .2s}
+.detail-nav a:first-child:hover{background:color-mix(in srgb,var(--accent) 18%,#080808);border-color:var(--accent);transform:translateX(-3px)}
+.detail-backdrop{position:absolute;inset:-35px;background-position:center;background-size:cover;filter:blur(38px) brightness(.32) saturate(1.5);opacity:.7;transform:scale(1.12)}
+.detail-shade{position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0008),radial-gradient(circle at 75% 30%,#ffffff12,transparent 55%)}
+.detail-content{position:relative;z-index:1;max-width:1180px;margin:auto;padding:clamp(12px,2vw,28px)}
+.detail-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(35px,8vh,90px);padding:8px 0 22px;border-bottom:1px solid #ffffff2b}
+.detail-nav a{color:var(--text);text-decoration:none;border:1px solid #ffffff55;padding:10px 15px;border-radius:99px}.detail-nav a:first-child{border-radius:2px;background:#ffffff0b;backdrop-filter:blur(12px);padding:13px 20px;font-size:11px;letter-spacing:.16em;font-weight:750}.detail-nav a:first-child:hover{background:var(--accent);color:#080808;border-color:var(--accent)}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);align-items:center;gap:clamp(36px,7vw,100px);position:relative}.detail-layout:after{content:'C2  •  MUSIC RELEASE';position:absolute;right:0;bottom:-48px;color:#ffffff55;font-size:9px;letter-spacing:.32em}
+.detail-art{position:relative;max-width:620px;width:100%;margin:auto;overflow:hidden;border:1px solid #ffffff35;border-radius:3px;box-shadow:0 35px 100px #0009,0 0 0 9px #ffffff08;transform:rotate(-1deg);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}.detail-art:hover{transform:rotate(0) translateY(-5px);box-shadow:0 42px 110px #000b,0 0 0 9px #ffffff0b}
+.detail-art img{width:100%;display:block;aspect-ratio:1;object-fit:cover;filter:var(--cover-filter,none)}
+.detail-art.plastic:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffffa8 0%,#fff2 8%,transparent 22%,#ffffff18 44%,transparent 62%,#ffffff45 100%);pointer-events:none;mix-blend-mode:screen;box-shadow:inset 0 0 35px #fff3}
+.detail-art.plastic:before{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(110deg,transparent 25%,#fff8 48%,transparent 70%);pointer-events:none;animation:plasticGlint 5s ease-in-out infinite}
+.detail-info h1{font-size:clamp(2.8rem,6.4vw,6rem);line-height:.94;letter-spacing:-.055em;margin:14px 0;letter-spacing:-.055em;text-wrap:balance}.detail-info h1:after{content:'';display:block;width:54px;height:2px;margin:22px 0;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.detail-info .detail-artists{font-size:1.15rem;letter-spacing:.08em;color:var(--muted)}
+.detail-info .detail-description{line-height:1.7;color:var(--muted);max-width:550px}
+.detail-info .kind{color:var(--accent)}
+.detail-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.detail-buttons a{color:var(--text);text-decoration:none;padding:12px 17px;border:1px solid #ffffff66;border-radius:99px}
+.detail-buttons a:first-child{background:var(--accent);color:#111;border-color:var(--accent);font-weight:800}
+.release-detail.is-coming{background:radial-gradient(ellipse at 50% 100%,#ff4a00 0%,#d50012 35%,#4b0008 78%,#120004 100%);overflow:hidden}
+.release-detail.is-coming:before{content:"";position:absolute;z-index:0;inset:-12% -8% 0;background:
+radial-gradient(ellipse 9% 34% at 8% 100%,#ffcf35 0%,#ff4b00 40%,transparent 75%),
+radial-gradient(ellipse 12% 42% at 20% 100%,#fff06a 0%,#ff3b00 42%,transparent 76%),
+radial-gradient(ellipse 10% 37% at 34% 100%,#ffb52e 0%,#e90010 46%,transparent 78%),
+radial-gradient(ellipse 13% 48% at 49% 100%,#fff06a 0%,#ff3b00 42%,transparent 78%),
+radial-gradient(ellipse 11% 38% at 64% 100%,#ffb52e 0%,#e90010 46%,transparent 78%),
+radial-gradient(ellipse 14% 46% at 80% 100%,#fff06a 0%,#ff3b00 42%,transparent 78%),
+radial-gradient(ellipse 10% 35% at 94% 100%,#ffcf35 0%,#ff4b00 40%,transparent 75%),
+linear-gradient(180deg,#260006 0%,#8d0010 55%,#ed2100 100%);
+filter:blur(16px) saturate(1.45);opacity:.95;animation:fireRise 5s ease-in-out infinite alternate;pointer-events:none}
+.release-detail.is-coming:after{border-color:#ffb34a66;box-shadow:inset 0 0 90px #ff3b0022}
+.release-detail.is-coming .detail-shade{background:linear-gradient(90deg,#250006aa,#4b0008aa),radial-gradient(circle at 50% 100%,#ff3b0040,transparent 65%)}
+@keyframes fireRise{0%{transform:translateY(12px) scale(1.02);filter:blur(18px) saturate(1.35)}50%{transform:translateY(-8px) scale(1.05);filter:blur(13px) saturate(1.7)}100%{transform:translateY(4px) scale(1.03);filter:blur(17px) saturate(1.5)}}
+.detail-coming{margin:28px 0;padding:24px;border:1px solid #ffb34a;background:linear-gradient(135deg,#ff2418,#a5000d 62%,#520008);box-shadow:0 15px 50px #ff1b184f, inset 0 1px 0 #ffffff35;color:white;border-radius:5px;position:relative;overflow:hidden}
+.detail-coming:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff19 48%,transparent 72%);pointer-events:none}
+.detail-countdown span{display:block;min-width:76px;padding:12px 10px;background:linear-gradient(160deg,#ff4934,#c90016 68%,#79000b);border:1px solid #ffb5a0;text-align:center;color:#fff;box-shadow:0 5px 18px #3a000a88,inset 0 1px 0 #ffffff55;text-shadow:0 2px 8px #420008}
+.detail-coming h2{font-size:clamp(1.7rem,4vw,3rem);letter-spacing:.12em;margin:0 0 16px}
+.detail-countdown{display:flex;gap:10px;flex-wrap:wrap;font-size:clamp(1.6rem,4vw,3rem);font-variant-numeric:tabular-nums;font-weight:850}
+.detail-countdown span{display:block;min-width:76px;padding:12px 10px;background:#160005aa;border:1px solid #ffffff55;text-align:center}
+.detail-countdown small{display:block;font-size:.62rem;letter-spacing:.12em;font-weight:600}
+@media(max-width:760px){.detail-layout{grid-template-columns:1fr}.detail-nav{margin-bottom:35px}.detail-art{max-width:520px}.detail-nav{gap:12px}.detail-brand{font-size:66px}.detail-info{text-align:center}.detail-info h1:after{margin:22px auto}.detail-info .detail-description{margin-inline:auto}.detail-buttons{justify-content:center}.detail-coming{text-align:center}.detail-countdown{justify-content:center}}
+
+
+/* Edicion gris metalica: cadenas de CSS, sin fotografias. */
+.release .waitlist{position:relative;isolation:isolate;overflow:hidden;border:1px solid #8d929b;border-radius:12px;background:linear-gradient(150deg,#454c55 0%,#24282f 42%,#12151b 100%);color:#f1f2f5;box-shadow:inset 0 1px 0 #ffffff30,inset 0 -12px 24px #090b11,0 6px 16px #0005;padding:13px 11px 16px}
+.release .waitlist:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.33;background:repeating-linear-gradient(135deg,transparent 0 5px,#ffffff09 6px 7px,transparent 9px 15px);pointer-events:none}
+.release .waitlist h4{font-size:.86rem;letter-spacing:.16em;color:#e7e9ed;text-shadow:0 2px 3px #000;margin:0 0 11px;position:relative;z-index:2}
+.release .waitlist .countdown{position:relative;z-index:2;gap:5px}
+.release .waitlist .countdown span{min-width:0;flex:1;padding:8px 5px;background:linear-gradient(#646a75,#30343e 56%,#1b1e26);border:1px solid #8c919a;color:#f3f4f6;border-radius:5px;box-shadow:inset 0 1px 0 #fff4,0 3px 6px #0006}
+.release .waitlist .countdown small{color:#ccd0d5;font-size:.6rem}
+.chain-rope{position:absolute;top:-12px;width:15px;display:flex;flex-direction:column;align-items:center;gap:-2px;opacity:.8;filter:drop-shadow(2px 3px 2px #000a);pointer-events:none}
+.chain-rope.left{left:6px;transform:rotate(14deg);transform-origin:top}
+.chain-rope.right{right:6px;transform:rotate(-14deg);transform-origin:top}
+.chain-rope .chain-link{display:block;flex-shrink:0;width:13px;height:22px;border:3px solid #969da7;border-left-color:#e0e3e7;border-right-color:#525861;border-radius:10px;margin-top:-7px;transform:rotate(35deg);box-shadow:inset 1px 1px 2px #0009,1px 1px 2px #0007}
+.chain-rope .chain-link:nth-child(even){transform:rotate(-35deg);border-left-color:#646a73;border-right-color:#d0d3d7}
+@media(max-width:600px){.release .waitlist{padding:8px 5px 10px}.release .waitlist h4{font-size:.66rem;letter-spacing:.07em}.release .waitlist .countdown{gap:3px}.release .waitlist .countdown span{padding:5px 2px}.release .waitlist .countdown small{font-size:.48rem}.release .waitlist .chain-rope{opacity:.38}}
 </style>
 </head>
-<body><main class="shell" id="inicio"><nav><a class="brand" href="#inicio" aria-label="ProdByC2, volver al inicio"><span class="brand-logo" aria-hidden="true">C2</span><span class="brand-name" id="brand"></span></a><div class="navlinks"><a href="#musica">Música</a><a href="#enlaces">Enlaces</a></div></nav><section id="musica"><div class="sectionhead"><h2>Catalogo</h2><span id="count"></span></div><div class="grid" id="releases"></div></section>
+<body><main class="shell" id="inicio"><nav><a class="brand" href="#inicio" aria-label="ProdByC2, volver al inicio"><span class="brand-logo" aria-hidden="true">C2</span><span class="brand-name" id="brand"></span></a><div class="navlinks"><a href="#musica">Música</a><a href="#enlaces">Enlaces</a></div></nav><section id="musica"><div class="sectionhead"><h2>Lanzamientos</h2><span id="count"></span></div><div class="grid" id="releases"></div></section>
 <section class="box" id="reservas">
 <div class="eyebrow">DRILL MAFIA</div>
 <h2>RESERVAS</h2>
@@ -164,7 +235,7 @@ const AJUSTES = {
     },
     {
       "titulo": "GENGAR",
-      "artistas": "Zer013 & Yz.Studio13 & ProdByC2",
+      "artistas": "Zer013 & Yz.studio13 & ProdByC2",
       "tipo": "Single",
       "descripcion": "",
       "portada": "",
@@ -184,13 +255,13 @@ const AJUSTES = {
       "descripcion": "",
       "portada": "",
       "espera": true,
-      "fechaLanzamiento": "",
+      "fechaLanzamiento": "2026-12-31T00:00",
       "escuchar": []
     },
     {
       "titulo": "La Ultima Cena",
       "artistas": "Zer013 & ProdByC2",
-      "tipo": "Single",
+      "tipo": "",
       "descripcion": "",
       "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026fbbb5a26221e83ac2e83a4d",
       "escuchar": [
@@ -229,6 +300,8 @@ const AJUSTES = {
   ]
 };
 /* ───────────── FIN DE PERSONALIZACIÓN ───────────── */
+
+
 const el=id=>document.getElementById(id);
 const linkSeguro=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
 const cambia=(id,text)=>el(id).textContent=text;
@@ -237,9 +310,9 @@ for(const [nombre,css] of Object.entries(colores)){if(AJUSTES.colores[nombre])do
 document.title=AJUSTES.artista;cambia('brand','');cambia('artist',AJUSTES.artista);cambia('tagline',AJUSTES.frase);cambia('description',AJUSTES.descripcion);cambia('footer',AJUSTES.pie);cambia('count',AJUSTES.lanzamientos.length+' lanzamientos');
 function boton(datos,clase){let url=linkSeguro(datos.url);if(!url)return null;let a=document.createElement('a');a.href=url;a.textContent=datos.nombre;a.target='_blank';a.rel='noopener noreferrer';if(clase)a.className=clase;return a}
 AJUSTES.enlaces.forEach(item=>{let a=boton(item);if(a)el('socials').append(a)});
-AJUSTES.lanzamientos.forEach(song=>{
+AJUSTES.lanzamientos.forEach((song,index)=>{
   const article=document.createElement('article');article.className='release';
-  let cover=linkSeguro(song.portada);let image;
+  article.tabIndex=0;article.setAttribute('role','link');article.setAttribute('aria-label','Ver detalles de '+song.titulo);article.addEventListener('click',()=>{location.href='lanzamiento.html?release='+index});article.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href='lanzamiento.html?release='+index}});let cover=String(song.portada||'');let image;
   if(cover){image=document.createElement('img');image.src=cover;image.alt='Portada de '+song.titulo;image.className='cover';image.loading='lazy';image.onerror=()=>{let fallback=document.createElement('div');fallback.className='art-fallback';fallback.textContent='♫';image.replaceWith(fallback)}}
   else{image=document.createElement('div');image.className='art-fallback';image.textContent='♫'}
   const inner=document.createElement('div');inner.className='release-inner';
@@ -254,11 +327,17 @@ AJUSTES.lanzamientos.forEach(song=>{
     const wait=document.createElement('section');wait.className='waitlist';
     const heading=document.createElement('h4');heading.textContent='PRÓXIMAMENTE';
     const timer=document.createElement('div');timer.className='countdown';timer.setAttribute('aria-live','polite');
-    wait.append(heading,timer);inner.append(wait);
+    wait.append(heading,timer);
+    for(const side of ['left','right']){const chain=document.createElement('div');chain.className='chain-rope '+side;chain.setAttribute('aria-hidden','true');for(let c=0;c<6;c++){let link=document.createElement('i');link.className='chain-link';chain.append(link)}wait.append(chain)}
+    inner.append(wait);
     const releaseDate=Date.parse(song.fechaLanzamiento||'');
     const updateCountdown=()=>{if(!Number.isFinite(releaseDate)){timer.replaceChildren();return}const left=releaseDate-Date.now();if(left<=0){timer.textContent='¡YA DISPONIBLE!';return}const units=[['DÍAS',86400000],['HORAS',3600000],['MIN',60000],['SEG',1000]];timer.replaceChildren();let rest=left;for(const [label,size] of units){const value=Math.floor(rest/size);rest%=size;const part=document.createElement('span');part.textContent=String(value).padStart(2,'0');const small=document.createElement('small');small.textContent=label;part.append(small);timer.append(part)}};
     updateCountdown();if(Number.isFinite(releaseDate)&&releaseDate>Date.now())setInterval(updateCountdown,1000);
   }
-  article.append(image,inner);el('releases').append(article)
+  const coverShell=document.createElement('div');coverShell.className='cover-shell'+(song.plastico===false?'':' plastic');
+  if(image.tagName==='IMG')image.style.setProperty('--cover-filter',`blur(${Math.max(0,Number(song.desenfoque)||0)}px) ${song.efecto&&song.efecto!=='normal'?song.efecto:''}`);
+  coverShell.append(image);article.append(coverShell,inner);
+  buttons.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
+  el('releases').append(article)
 });
 </script></body></html>
